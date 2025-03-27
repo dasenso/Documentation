@@ -1,0 +1,19 @@
+version: 1
+imports: []
+schemas:
+  - id: arc
+    title: arc
+    parent: root
+    children:
+      - pattern: com
+        children:
+          - pattern: '[a-z]ub'
+            children:
+              - pattern: overview
+                template:
+                  id: 'template.overview'
+                  type: note
+              - pattern: api
+                template:
+                  id: 'template.api'
+                  type: note
