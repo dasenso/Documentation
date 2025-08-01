@@ -2,7 +2,7 @@
 id: fx0kbf9uc5agsp7rshkovs4
 title: Components
 desc: List of components
-updated: 1742038666218
+updated: 1746347133619
 created: 1720515987327
 ---
  The solution is build with the _microservices_ architecture in mind. The composing _microservices_ are mainly provided via containers interacting behind a _Reverse Proxy_ acting as an _API Gateway_ (see [[arc.com.rub]] description).
@@ -22,7 +22,7 @@ created: 1720515987327
 
 
 ![[arc.com.relation]]
-
+# Login sequence diagram
 ```mermaid
 sequenceDiagram
     Client->>LUB: POST Username + token
@@ -31,11 +31,27 @@ sequenceDiagram
     LUB-->>Client: JWT JTI;
     Client->>HUB: Request page (JTI)
     HUB-->>LUB: JTI
-    LUB-->>CUB: Get JWT from JTI
+    LUB->>CUB: Get JWT from JTI
     CUB-->>LUB: JWT
     LUB-->>LUB:Validate JWT;
-    LUB-->>HUB: Auth
-    HUB->>Client: Content
+    LUB->>HUB: Auth
+    HUB-->>Client: Content
+```
+
+# Raw data access sequence diagram
+```mermaid
+sequenceDiagram
+    Client->>TUB: POST Authorization (Bearer: jwt_jti)
+    TUB->>LUB:Authorization (Bearer: TUB tech token) + jwt_jti
+    LUB-->>LUB: Validate token;
+    LUB->>CUB: Search JWT
+    CUB-->>LUB: Cache entry;
+    LUB-->>TUB: client's JWT + user.id;
+    TUB-->>Client: TUB JWT (with scp);
+    Client->>TUB: Request batch (Bearer: TUB JWT);
+    TUB-->>TUB: Validate TUB JWT;
+    TUB-->>TUB: Validate scp;
+    TUB-->>Client: Data Stream;
 ```
 > # *AUB*
 

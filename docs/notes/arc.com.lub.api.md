@@ -2,14 +2,14 @@
 id: pghxzw69drjxjp1z2vjslmh
 title: LUB API
 desc: API exposed by LUB
-updated: 1741353716798
+updated: 1746295104017
 created: 1741353380243
 ---
 # API
 
 ## Endpoints
 
-## Path ``` GET ``` : /docs/lub/
+## Path `  GET  ` : /docs/lub/
 
 #### Description
 
@@ -22,7 +22,7 @@ N/A (Interactive SwaggerUI page)
 <div style="padding: 4px 12px; border-left: 6px solid #2196F3; ">Note: </div>
 This endpoint is not accessible from the Internet.
 
-## Path ``` POST ``` : /token
+## Path `  POST  ` : /token
 #### Description
 
 Authenticate from credentials
@@ -36,13 +36,52 @@ Authenticate from credentials
     "password": "TOTP token"
 }
 ```
+## Path `  POST  ` : /token/transcript🔐
 
-## Path ``` GET ``` : /session
+<div style="padding: 4px 12px; border-left: 6px solid #f44336; ">
+Authentication required
+</div>
+<div style="padding: 4px 12px; border-left: 6px solid rgb(0, 105, 0); ">
+Authorization required:
+</div>
+
+> * [[System:Infra:Token:Transcript|arc.sec.jwt.scp#systeminfratokentranscript]]
+
+#### Description
+
+To retrieve a token from the cache and return the corresponding JWT. This API endpoint is used by 
+ backend components to get the JWT associated to an authenticated user. The requester (the backend
+  component) should itself own a valid JWT granting access to the information by holding the 
+  **System:Infra:Token:Transcript**  scp. Reserved for technical user for backend communication.
+
+#### Usage
+
+**Request Headers** 
+- Authorization: (Bearer with technical user's jwt_jti)  
+
+**Request Path** parameters: None  
+**Request Body** JSON (FormData): 
+```JSON
+{
+    "token": the_user's_token
+}
+```
+
+**Response**:
+Body: Text
+when the provided, forwarded jwt_jti is valid and found in cache, the body contains the associated JWT + \n + the id of the user.
+```
+jwt
+user.id
+```
+
+
+## Path `  GET  ` : /session
 
 ### Description
 No-op / Not implements
 
-## Path ``` GET ``` : /userDetails/me
+## Path `  GET  ` : /userDetails/me
 ### Description
 Get the user account details from the Directory database for the currently connected user.
 ### Usage
@@ -52,8 +91,8 @@ Request
 
 Response
 
-## Path ``` GET ``` : /userDetails/{user_id}
-## Path ``` GET ``` : /isUserActive/{user_id}
+## Path `  GET  ` : /userDetails/{user_id}
+## Path `  GET  ` : /isUserActive/{user_id}
 
 
 
