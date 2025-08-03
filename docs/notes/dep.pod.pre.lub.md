@@ -15,6 +15,7 @@ The LUB container requires the following `Secrets` to be created:
 ##### Generating private / public keys
 Generate a private / public keys pair for JWT: the private key is used in LUB while public key is consumed in all other services requiring JWT inspection.
 
+  > **Podman machine shell:**  
   From the Podman machine (i.e.: execute `podman machine ssh --username user` to acquire the session):
   
   ```bash
@@ -22,11 +23,14 @@ Generate a private / public keys pair for JWT: the private key is used in LUB wh
   mkdir -p ~/secrets/keys/
   # Generate Elliptic Curve encryption keys, without password and in PKCS8 format
   ssh-keygen -f ~/secrets/keys/jwt-key -t ecdsa -C "JWT Asymmetric Encryption Key" -N "" -m PKCS8
+  mv ~/secrets/keys/jwt-key.pub ~/secrets/keys/jwt-key.pub.ori
+  ssh-keygen -e -f ~/secrets/keys/jwt-key -C "Converted to SSH2" -m PKCS8 > ~/secrets/keys/jwt-key.pub
   ```
 ##### Converting keys to secrets
   
   In order to use these keys, they must be converted to secret for later mount in the container.
 
+  > **Podman machine shell:**  
   From the Podman machine (i.e.: execute `podman machine ssh --username user` to acquire the session):
   
   ```powershell

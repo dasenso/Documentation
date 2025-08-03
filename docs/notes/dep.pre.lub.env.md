@@ -7,7 +7,7 @@ created: 1754058718588
 ---
 ```bash
 RUST_LOG=DEBUG,hickory_resolver=info,hickory_proto=info,rustls=info
-LISTENER_PORT=8080
+LISTENER_PORT=8099
 
 MONGODB_DB_TIMEOUT=5000
 MONGODB_CONN_STR=mongodb+srv://cluster0.r4lzwve.mongodb.net/?authMechanism=MONGODB-X509&authSource=%24external&tls=true&tlsCertificateKeyFile=/creds/X509-cert-LUB-1.pem

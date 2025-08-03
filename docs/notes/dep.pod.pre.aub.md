@@ -2,7 +2,7 @@
 id: 1703wbotzvo2wzavv7cot08
 title: AUB prerequisites
 desc: ''
-updated: 1754061121825
+updated: 1754137081426
 created: 1754061121825
 ---
 # Secrets
@@ -16,10 +16,11 @@ The AUB container consumes the following `Secrets`:
 The Public key has been created during [[private / public keys pair for JWT|dep.pod.pre.lub#Generating private / public keys]] generation.
 
   
-##### Converting keys to secrets
+##### Converting key to secret
   
   In order to use this key, it must be -if not already done- be converted to secret for later mount in the container.
 
+  > **Podman machine shell:**  
   From the Podman machine (i.e.: execute `podman machine ssh --username user` to acquire the session):
   
   ```powershell

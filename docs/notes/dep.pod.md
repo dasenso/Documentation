@@ -2,7 +2,7 @@
 id: maqosuxxcjhjdmtup5ehqov
 title: Pod deployments
 desc: ''
-updated: 1754038852470
+updated: 1754127111190
 created: 1754038852470
 ---
 # General prerequisites
@@ -15,3 +15,8 @@ created: 1754038852470
 
 # LUB
 ![[dep.pod.lub]]
+
+----
+
+# TUB
+![[dep.pod.tub]]
